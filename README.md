@@ -1,10 +1,40 @@
 # Kaanchan Krishna
 
-**Senior Data & AI Engineer · Apache Iceberg contributor · [LinkedIn](https://www.linkedin.com/in/kaanchankrishna/)**
+**Senior AI & Data Engineer · Apache Iceberg contributor · [LinkedIn](https://www.linkedin.com/in/kaanchankrishna/)**
 
-I’ve spent about 12 years building data platforms and pipelines. I work mostly in Python, SQL and Spark, with Databricks, Snowflake, Airflow and dbt.
+I build AI agents and design experiments to find out when they work. My projects include an agent that writes tests, a tutor that diagnoses arithmetic mistakes and a tool that turns diagrams into interactive lessons. I bring about 12 years of experience building data platforms and pipelines to that work.
 
-I like tracking down failures that are easy to miss. A table disappears during SQL translation. A test suite covers every line and still misses 37 bugs. Here’s what I found.
+## AI agents and evaluation
+
+### [killcount](https://github.com/krishnakaanchan-png/killcount) · Can an agent tell when its tests are weak?
+
+I gave a coding agent a tool that introduces one small fault at a time. Its tests have to pass on the original code first. When a fault slips through, the agent sees the exact code change and writes a test for the behavior it missed.
+
+I compared three approaches on the same **666 injected faults across 12 Python modules**.
+
+| Test generation method | Faults caught |
+| --- | ---: |
+| Single prompt | 605 |
+| Six attempts without fault feedback | 611 |
+| Six attempts with fault feedback | **629** |
+
+Feedback helped the agent catch **18 more faults** than retries alone. Even with 100% line coverage, it missed 37.
+
+### Adaptive AI tutor · Finding the reasoning behind a wrong answer
+
+Why might a learner get `72 − 38 = 46`? They may be subtracting the smaller digit from the larger one in each column. I modeled 14 common mistakes as functions and used Bayesian inference to choose the next question that best distinguishes the likely explanations.
+
+The tutor makes the same mistake and asks the learner to teach it the correct method. A language model assesses the explanation. Separate checks verify the numbers and vocabulary in generated word problems.
+
+In a **simulation** with a 10% chance of a slip per answer, the system identified the underlying procedure **96.9% of the time**, averaging four questions.
+
+### [WonderLab](https://github.com/krishnakaanchan-png/wonderlab) · Interactive lessons from images and text
+
+I built a tool that turns a diagram or written prompt into an animated walkthrough. Learners can pause, inspect a component and ask the model to jump to the step that explains it. I also built a Model Context Protocol (MCP) prototype so agents can generate lessons asynchronously and open them in the same viewer.
+
+### Benchmarks for analytical reasoning
+
+I design tasks that ask models to make decisions from real datasets. I split complex scoring criteria into individual checks so reviewers can see which facts a model got right and where its reasoning broke down.
 
 ## Open source
 
@@ -18,12 +48,6 @@ In the PyArrow backend, I [kept the account name out of the file path](https://g
 
 I [reported and reproduced](https://github.com/tobymao/sqlglot/issues/8297) a case where an unnamed table-level `UNIQUE` constraint caused SQLGlot to drop the entire `CREATE TABLE` statement for Spark, Databricks, Hive and Materialize. The project [merged a fix](https://github.com/tobymao/sqlglot/pull/8300) that preserves the table.
 
-## AI and developer tools
-
-**[killcount](https://github.com/krishnakaanchan-png/killcount)** · I built a test-writing agent that learns from the bugs its tests miss. Across 12 Python modules, it caught **629 of 666 injected faults**, up from 605 with a single prompt. Even at 100% line coverage, 37 faults slipped through.
-
-**[WonderLab](https://github.com/krishnakaanchan-png/wonderlab)** · Turn a diagram or a written prompt into an animated explanation. You can scrub through the sequence, inspect individual parts and ask questions. I also built an MCP prototype so agents can generate lessons asynchronously.
-
 ## More projects
 
 | Project | What it does |
@@ -32,8 +56,4 @@ I [reported and reproduced](https://github.com/tobymao/sqlglot/issues/8297) a ca
 | [Gaze Mouse KVM](https://github.com/krishnakaanchan-png/gaze-mouse-kvm) | Moves the cursor between two computers by tracking where you look with a webcam. |
 | [BabelsGlyph](https://github.com/krishnakaanchan-png/BabelsGlyph) | Runs a Python side-scroller in the browser through WebAssembly. |
 
-### Selected private work
-
-- **Data pipelines** — I built a daily market data pipeline with historical backfills and walk-forward backtesting.
-- **Evaluation** — I designed analytical tasks with scoring criteria that check one fact at a time. I also built a maths tutor that identifies the repeated step behind a child’s arithmetic mistakes.
-- **Apps and automation** — I built a mobile journal with on-device storage, fixed recurring dependency checks in CI and connected Mac screenshots to the Android clipboard.
+I also work with **Python, SQL, Spark, Databricks, Snowflake, Airflow and dbt**. My private projects include a market data pipeline with historical backfills and walk-forward backtesting, a mobile journal with on-device storage and a tool that sends Mac screenshots to the Android clipboard.
