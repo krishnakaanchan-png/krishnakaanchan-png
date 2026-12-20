@@ -1,21 +1,30 @@
 # Kaanchan Krishna
 
-Senior Data Engineer based in Noida, India. Around twelve years building data platforms and pipelines.
+**Senior Data & AI Engineer · Apache Iceberg contributor · [LinkedIn](https://www.linkedin.com/in/kaanchankrishna/)**
 
-Mostly Python, SQL and Spark. Day to day that means Databricks, Snowflake, Airflow and dbt, across Azure, AWS and GCP. Lately a lot of agentic AI and LLM plumbing on top of the same.
+I’ve spent about 12 years building data platforms and pipelines. I work mostly in Python, SQL and Spark, with Databricks, Snowflake, Airflow and dbt.
 
-Currently reading the Azure file IO paths in PyIceberg and Airflow's Azure provider, with a view to contributing there.
+I’m drawn to bugs that hide behind a successful run. What happens when the next table lives in a different storage account? How many bugs can a test suite miss with 100% line coverage?
 
-### Things here worth a look
+## Apache Iceberg · Azure storage
 
-**[killcount](https://github.com/krishnakaanchan-png/killcount)** — an agent that writes tests and then proves they actually catch bugs. 666 injected faults, four different approaches, and a metric that rewards writing the bug in rather than writing around it.
+I contributed **three merged fixes** to [PyIceberg](https://github.com/apache/iceberg-python), the Python implementation of Apache Iceberg.
 
-**[gaze-mouse-kvm](https://github.com/krishnakaanchan-png/gaze-mouse-kvm)** — a software KVM that moves your cursor between two machines using webcam gaze and head tracking.
+- **Switching accounts** — I fixed a bug where the first Azure Data Lake Storage account could carry over to later reads. The fsspec backend now resolves the account for each location. [#3886](https://github.com/apache/iceberg-python/pull/3886)
+- **Reading Azure paths** — I fixed how PyArrow separates the account from the file path and added a fallback that reads the account from the URI when configuration omits it. [#3884](https://github.com/apache/iceberg-python/pull/3884) · [#3936](https://github.com/apache/iceberg-python/pull/3936)
 
-**[ai_candidate_ranker](https://github.com/krishnakaanchan-png/ai_candidate_ranker)** — heuristic candidate ranking that scores 100k profiles in about 8 seconds on CPU. No embeddings, no ML dependencies.
+## [killcount](https://github.com/krishnakaanchan-png/killcount) · Do AI-generated tests catch bugs?
 
-**[BabelsGlyph](https://github.com/krishnakaanchan-png/BabelsGlyph)** — a side scrolling endless runner built with pygame-ce. Plays in the browser through WebAssembly.
+I built an agent that injects faults into code, runs its tests and uses the faults that slip through to write better tests.
 
-### Elsewhere
+Across 12 Python modules, the agent caught **629 of 666 injected faults**. A single prompt caught 605. Even with 100% line coverage, the agent missed 37.
 
-Open to talking about data platform work, lakehouse table formats and pipeline reliability.
+## Other things I’ve built
+
+| Project | What it does |
+| --- | --- |
+| [Candidate ranker](https://github.com/krishnakaanchan-png/ai_candidate_ranker) | Scores 100,000 profiles in about 8 seconds on CPU using a rules-based ranking pipeline. |
+| [Gaze Mouse KVM](https://github.com/krishnakaanchan-png/gaze-mouse-kvm) | Moves the cursor between two computers by tracking where you look with a webcam. |
+| [BabelsGlyph](https://github.com/krishnakaanchan-png/BabelsGlyph) | Runs a Python side-scroller in the browser through WebAssembly. |
+
+In private projects, I’ve built a daily market data pipeline with historical backfills and walk-forward backtesting, and a mobile app that keeps journal entries on the device. I also built a tool to send screenshots from my Mac straight to my Android clipboard.
